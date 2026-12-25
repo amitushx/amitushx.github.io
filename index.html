@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amit</title>
+<meta name="description" content="Amit's home page: GitHub and Linux dotfiles.">
+<meta property="og:title" content="Amit">
+<meta property="og:description" content="GitHub and Linux dotfiles.">
+<meta property="og:url" content="https://amitushx.github.io/">
+<link rel="canonical" href="https://amitushx.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123c4a'/%3E%3Ccircle cx='16' cy='14' r='7' fill='%23ffd45c'/%3E%3Cpath d='M0 22q9-7 17-2t15-1v6a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7z' fill='%23168a8c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@400;600;800&display=swap">
+<style>
+:root {
+  color-scheme: light dark;
+  --ink: light-dark(#0d2f3b, #eef4ff);
+  --sky: light-dark(#6fc3e8, #14163f);
+  --glow: light-dark(#fff1b5, #6a4a8c);
+  --sun: light-dark(#ffd045, #f6efd6);
+  --far: light-dark(#a5d3cf, #51427f);
+  --mid: light-dark(#4fa9a8, #35316a);
+  --near: light-dark(#1c7680, #20214f);
+  --front: light-dark(#0f4756, #11122f);
+  --win: light-dark(#fff, #1a1b3f);
+  --link: light-dark(#0c6470, #a9e4e6);
+}
+* { box-sizing: border-box; min-width: 0; }
+body {
+  margin: 0; min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column;
+  position: relative; isolation: isolate; overflow-x: clip;
+  background: linear-gradient(var(--sky), var(--glow) 72%) var(--glow);
+  color: var(--ink);
+  font: 17px/1.55 Outfit, system-ui, sans-serif;
+}
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+main {
+  flex: 1; width: 100%; max-width: 1240px; margin: auto;
+  padding: clamp(40px, 7vw, 88px) max(5vw, 20px) 48px;
+  display: grid; gap: 40px; align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+}
+h1 { margin: 0; font-size: clamp(72px, 12vw, 152px); font-weight: 800; line-height: .95; letter-spacing: -.04em; }
+.intro { margin: 20px 0 28px; font-size: 21px; line-height: 1.45; max-width: 24em; }
+.button {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px;
+  border-radius: 12px; background: var(--ink); color: light-dark(#fff, #14163f);
+  font-weight: 600; text-decoration: none;
+}
+.button:hover { text-decoration: underline; text-underline-offset: 4px; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.window {
+  background: var(--win); border: 2px solid var(--near); border-radius: 14px;
+  box-shadow: 10px 12px 0 light-dark(#0f475640, #0006); padding: 24px;
+}
+h2 { margin: 0 0 6px; font-size: 26px; line-height: 1.2; }
+.window p { margin: 0 0 16px; }
+dl { margin: 0 0 16px; font: 15px/1.9 "JetBrains Mono", ui-monospace, monospace; }
+dl div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); }
+dt { color: var(--link); font-weight: 600; }
+dd { margin: 0; }
+.window a { color: var(--link); font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px; }
+@media (max-width: 760px) { main { grid-template-columns: minmax(0, 1fr); align-content: center; } }
+</style>
+</head>
+<body>
+<svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <circle cx="700" cy="400" r="210" fill="var(--sun)" opacity=".18"/>
+  <circle cx="700" cy="400" r="125" fill="var(--sun)"/>
+  <path fill="var(--far)" d="M0 560C160 470 270 500 400 550S640 420 800 500s250 70 370-10 200-30 270 0v410H0z"/>
+  <path fill="var(--mid)" d="M0 660c190-90 330-50 480 0s260 20 420-50 330-60 540 40v250H0z"/>
+  <path fill="var(--near)" d="M0 720c150-40 300 50 520 50s360-110 560-110 270 40 360 80v160H0z"/>
+  <path fill="var(--front)" d="M0 850c220-70 420-50 640-15s480 15 800-55v120H0z"/>
+</svg>
+<main>
+  <header>
+    <h1>Amit</h1>
+    <p class="intro">Hi, I’m Amit. You can find my code on GitHub, and the Linux setup I use is here too.</p>
+    <a class="button" href="https://github.com/amitushx">GitHub: @amitushx</a>
+  </header>
+  <section class="window" aria-labelledby="dotfiles">
+    <h2 id="dotfiles">My dotfiles</h2>
+    <p>My desktop config, with the steps to set it up on a fresh install.</p>
+    <dl>
+      <div><dt>system</dt><dd>CachyOS</dd></div>
+      <div><dt>desktop</dt><dd>Hyprland</dd></div>
+      <div><dt>shell</dt><dd>zsh + Oh My Zsh</dd></div>
+      <div><dt>prompt</dt><dd>Starship</dd></div>
+    </dl>
+    <a href="https://github.com/amitushx/dotfiles">View the dotfiles</a>
+  </section>
+</main>
+</body>
+</html>
