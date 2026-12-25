@@ -43,6 +43,14 @@ main {
   display: grid; gap: 40px; align-items: center;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
 }
+/* The sun sits behind the card, or beside the name on phones: never behind text. */
+header, .window { position: relative; }
+.window::before, header::before {
+  content: ""; position: absolute; z-index: -1; border-radius: 50%; background: var(--sun);
+  box-shadow: 0 0 0 var(--halo) color-mix(in srgb, var(--sun) 18%, transparent);
+}
+.window::before { --halo: 64px; width: 240px; height: 240px; top: -130px; right: 14%; }
+header::before { --halo: 22px; display: none; width: 92px; height: 92px; top: -8px; right: 12px; }
 h1 { margin: 0; font-size: clamp(72px, 12vw, 152px); font-weight: 800; line-height: .95; letter-spacing: -.04em; }
 .intro { margin: 20px 0 28px; font-size: 21px; line-height: 1.45; max-width: 24em; }
 .button {
@@ -63,13 +71,14 @@ dl div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); }
 dt { color: var(--link); font-weight: 600; }
 dd { margin: 0; }
 .window a { color: var(--link); font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px; }
-@media (max-width: 760px) { main { grid-template-columns: minmax(0, 1fr); align-content: center; } }
+@media (max-width: 760px) { main { grid-template-columns: minmax(0, 1fr); align-content: center; }
+  .window::before { display: none; }
+  header::before { display: block; }
+}
 </style>
 </head>
 <body>
 <svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <circle cx="700" cy="400" r="210" fill="var(--sun)" opacity=".18"/>
-  <circle cx="700" cy="400" r="125" fill="var(--sun)"/>
   <path fill="var(--far)" d="M0 560C160 470 270 500 400 550S640 420 800 500s250 70 370-10 200-30 270 0v410H0z"/>
   <path fill="var(--mid)" d="M0 660c190-90 330-50 480 0s260 20 420-50 330-60 540 40v250H0z"/>
   <path fill="var(--near)" d="M0 720c150-40 300 50 520 50s360-110 560-110 270 40 360 80v160H0z"/>
