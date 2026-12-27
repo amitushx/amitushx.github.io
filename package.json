@@ -1,0 +1,21 @@
+{
+  "name": "amitushx.github.io",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "lint": "oxlint --deny-warnings",
+    "check:version": "node scripts/check-version.mjs",
+    "check": "npm run check:version && npm run lint && npm test && npm run build",
+    "smoke": "node scripts/smoke.mjs",
+    "banner": "node scripts/banner.mjs",
+    "release": "node scripts/release.mjs"
+  },
+  "devDependencies": {
+    "oxlint": "^1.99.0",
+    "playwright-core": "^1.66.1"
+  }
+}

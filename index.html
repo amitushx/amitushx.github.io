@@ -13,9 +13,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@400;600;800&display=swap">
+<script>
+// Day from 6:00 to 17:59 on the visitor's clock, night otherwise. Runs before first paint.
+function setSky() {
+  const hour = new Date().getHours();
+  document.documentElement.style.colorScheme = hour >= 6 && hour < 18 ? "light" : "dark";
+}
+setSky();
+setInterval(setSky, 60000);
+</script>
 <style>
 :root {
-  color-scheme: light dark;
+  color-scheme: light dark; /* The script above picks one. Without it, the device's setting does. */
   --ink: light-dark(#0d2f3b, #eef4ff);
   --sky: light-dark(#6fc3e8, #14163f);
   --glow: light-dark(#fff1b5, #6a4a8c);
